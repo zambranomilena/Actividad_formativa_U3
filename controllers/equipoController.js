@@ -34,8 +34,33 @@ const obtenerEquipoPorId = async (req, res) => {
     res.status(500).json({ mensaje: 'Error al buscar el equipo', error: error.message });
   }
 };
+// 3. Crear un nuevo equipo (AGREGA ESTO AL FINAL)
+const crearEquipo = async (req, res) => {
+  try {
+    // Extraemos los campos que vienen del cliente (cuerpo de la petición)
+    const { nombre, ciudad, pais, estadio, anioFundacion } = req.body;
+
+    // Usamos el método .create() de Sequelize para insertar en MySQL
+    const nuevoEquipo = await Equipo.create({
+      nombre,
+      ciudad,
+      pais, 
+      estadio,
+      anioFundacion
+    });
+
+    // Respondemos con un estado 201 (Creado con éxito) y el objeto que se guardó
+    res.status(201).json(nuevoEquipo);
+  } catch (error) {
+    res.status(400).json({ 
+      mensaje: 'Error al crear el equipo. Verifica los datos.', 
+      error: error.message 
+    });
+  }
+};
 // Exportamos la función para usarla en las rutas
 module.exports = {
   obtenerEquipos,
-  obtenerEquipoPorId
+  obtenerEquipoPorId,
+  crearEquipo
 };
