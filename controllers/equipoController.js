@@ -16,8 +16,26 @@ const obtenerEquipos = async (req, res) => {
     });
   }
 };
+// 2. Traer un equipo por ID (Con la estructura if/else de tu profesor)
+const obtenerEquipoPorId = async (req, res) => {
+  try {
+    const { id } = req.params;
+    const equipo = await Equipo.findByPk(id);
 
+    if (equipo) {
+      // SI encuentra el equipo, responde con éxito
+      res.status(200).json(equipo);
+    } else {
+      // SI NO lo encuentra (else), responde con el error 404
+      res.status(404).json({ mensaje: 'Equipo no encontrado' });
+    }
+    
+  } catch (error) {
+    res.status(500).json({ mensaje: 'Error al buscar el equipo', error: error.message });
+  }
+};
 // Exportamos la función para usarla en las rutas
 module.exports = {
-  obtenerEquipos
+  obtenerEquipos,
+  obtenerEquipoPorId
 };
